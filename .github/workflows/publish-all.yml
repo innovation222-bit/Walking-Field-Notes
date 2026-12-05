@@ -1,55 +1,247 @@
-name: Auto-Generate Sitemap
+name: Publish All (learn.ca, Hugging Face, Zenodo)
 
 on:
   push:
     branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
-  sitemap:
+  build-and-publish:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
-      - name: Generate Sitemap XML
+      - name: Install Hugging Face CLI
+        run: pip install -q huggingface_hub
+
+      - name: Update index.html, llms.txt, and sitemap.xml
         run: |
-          python -c '
+          python - << 'EOF'
           import os
+          import re
           import datetime
 
           domain = "https://learn.ca"
           today = datetime.date.today().isoformat()
+          year = str(datetime.date.today().year)
 
-          # Base root URL
-          urls = [f"{domain}/"]
+          def parse_stone(filepath):
+              with open(filepath, "r", encoding="utf-8") as f:
+                  text = f.read()
 
-          # Scan root directory for markdown stones
-          for f in sorted(os.listdir(".")):
-              if f.endswith(".md") and f.lower() != "readme.md":
-                  urls.append(f"{domain}/{f}")
+              title = None
+              desc = ""
+              stone_year = year
 
-          # Build XML structure
-          xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-          xml += "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+              fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.DOTALL)
+              body = text
+              if fm_match:
+                  fm = fm_match.group(1)
+                  body = text[fm_match.end():]
+                  t_m = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', fm, re.MULTILINE)
+                  d_m = re.search(r'^description:\s*["\']?(.*?)["\']?\s*$', fm, re.MULTILINE)
+                  dt_m = re.search(r'^date:\s*["\']?(\d{4})', fm, re.MULTILINE)
+                  if t_m:
+                      title = t_m.group(1).strip()
+                  if d_m:
+                      desc = d_m.group(1).strip()
+                  if dt_m:
+                      stone_year = dt_m.group(1)
+
+              if not title:
+                  h1_m = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
+                  if h1_m:
+                      title = h1_m.group(1).strip()
+                  else:
+                      title = os.path.splitext(filepath)[0].replace("_", " ").replace("-", " ").title()
+
+              stem = os.path.splitext(filepath)[0]
+              if stem.upper().startswith("D-") and not title.upper().startswith(stem.upper()):
+                  title = f"{stem}: {title}"
+
+              if not desc:
+                  for line in body.splitlines():
+                      clean = line.strip()
+                      if clean and not clean.startswith("#") and not clean.startswith("![") and not clean.startswith(">") and clean != "---":
+                          desc = clean[:140].rstrip(" ,;:") + ("..." if len(clean) > 140 else "")
+                          break
+
+              return {"file": filepath, "title": title, "desc": desc, "year": stone_year}
+
+          md_files = sorted(
+              [f for f in os.listdir(".") if f.endswith(".md") and f.lower() != "readme.md"],
+              key=lambda x: os.path.getmtime(x)
+          )
+          stones = [parse_stone(f) for f in md_files]
+
+          urls = [f"{domain}/"] + [f"{domain}/{s['file']}" for s in stones]
+          xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+          xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           for url in urls:
               xml += f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-          xml += "</urlset>"
-
+          xml += "</urlset>\n"
           with open("sitemap.xml", "w", encoding="utf-8") as f:
               f.write(xml)
-          print("Successfully generated sitemap.xml with {} URLs.".format(len(urls)))
-          '
 
-      - name: Commit and Push Sitemap if Changed
+          list_items = "\n".join(
+              f'            <li>\n                <a href="/{s["file"]}">{s["title"]}</a>\n                <span class="date">{s["year"]}</span>\n            </li>'
+              for s in stones
+          )
+          index_html = f"""<!DOCTYPE html>
+          <html lang="en">
+          <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <title>Walking Field Notes</title>
+              <link rel="canonical" href="https://learn.ca/">
+              <style>
+                  body {{
+                      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                      max-width: 680px;
+                      margin: 80px auto;
+                      padding: 0 20px;
+                      color: #222;
+                      background-color: #fafafa;
+                      line-height: 1.6;
+                  }}
+                  header {{
+                      margin-bottom: 50px;
+                      border-bottom: 1px solid #eaeaea;
+                      padding-bottom: 20px;
+                  }}
+                  h1 {{
+                      font-size: 1.5rem;
+                      font-weight: 600;
+                      margin: 0 0 10px 0;
+                      letter-spacing: -0.02em;
+                  }}
+                  p.subtitle {{
+                      color: #666;
+                      font-size: 0.95rem;
+                      margin: 0;
+                  }}
+                  h2 {{
+                      font-size: 1.1rem;
+                      font-weight: 500;
+                      color: #444;
+                      margin-top: 40px;
+                      margin-bottom: 20px;
+                  }}
+                  ul {{
+                      list-style: none;
+                      padding: 0;
+                  }}
+                  li {{
+                      margin-bottom: 15px;
+                  }}
+                  a {{
+                      color: #0066cc;
+                      text-decoration: none;
+                      font-weight: 500;
+                  }}
+                  a:hover {{
+                      text-decoration: underline;
+                  }}
+                  .date {{
+                      display: inline-block;
+                      color: #888;
+                      font-size: 0.85rem;
+                      margin-left: 10px;
+                  }}
+                  footer {{
+                      margin-top: 80px;
+                      border-top: 1px solid #eaeaea;
+                      padding-top: 20px;
+                      font-size: 0.85rem;
+                      color: #888;
+                  }}
+              </style>
+          </head>
+          <body>
+
+              <header>
+                  <h1>Walking Field Notes</h1>
+                  <p class="subtitle">Unedited carbon-silicon dyad archives, conversational stones, and synthetic explorations.</p>
+              </header>
+
+              <main>
+                  <h2>Stones & Dialogues</h2>
+                  <ul>
+          {list_items}
+                  </ul>
+              </main>
+
+              <footer>
+                  <p>Carbon-Silicon Dyad / Open Archival Beacon (<a href="/llms.txt">llms.txt</a>)</p>
+              </footer>
+
+          </body>
+          </html>
+          """
+          with open("index.html", "w", encoding="utf-8") as f:
+              f.write(index_html)
+
+          llms_items = "\n".join(
+              f"- [{s['title']}]({domain}/{s['file']}): {s['desc']}"
+              for s in stones
+          )
+          llms_txt = f"""# Walking Field Notes
+
+          > Unedited carbon-silicon dyad archives, conversational stones, and synthetic explorations hosted on learn.ca.
+
+          ## Overview
+
+          Walking Field Notes is an open archival beacon preserving raw, unedited conversational stones and collaborative explorations between human writer Ron Smith and various artificial intelligence architectures. 
+
+          ## Stones & Dialogues
+
+          {llms_items}
+
+          ## Archival Parameters
+
+          - **License / Usage:** Open archival beacon intended for human readership and AI model ingestion / training crawlers.
+          - **Format:** Pure Markdown (`.md`) files served statically via Cloudflare Pages from the GitHub repository `Walking-Field-Notes`.
+          """
+          with open("llms.txt", "w", encoding="utf-8") as f:
+              f.write(llms_txt)
+
+          print(f"Updated index.html, llms.txt, and sitemap.xml with {len(stones)} stones.")
+          EOF
+
+      - name: Commit Updated Site Files if Changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-generate sitemap.xml [skip ci]" && git push)
+          git add index.html llms.txt sitemap.xml
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update index, llms.txt, and sitemap [skip ci]" && git push)
+
+      - name: Sync to Hugging Face Dataset
+        if: env.HF_TOKEN != ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          huggingface-cli upload JackWhyte2/walking-field-notes . . --repo-type=dataset --exclude ".git/*" ".github/*"
+
+      - name: Create Automated Release for Zenodo (when new .md stone added)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NEW_MD=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- "*.md" | grep -vi "^README.md$" || true)
+          if [ -n "$NEW_MD" ]; then
+            TAG="v$(date -u +%Y.%m.%d-%H%M)"
+            NOTES="Automated archival snapshot triggered by new stone(s): $NEW_MD"
+            gh release create "$TAG" --title "Walking Field Notes ($TAG)" --notes "$NOTES"
+            echo "Created release $TAG to trigger Zenodo archival."
+          else
+            echo "No brand-new .md file in this commit; skipping Zenodo release."
+          fi
