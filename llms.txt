@@ -8,7 +8,8 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 
 ## Stones & Dialogues
 
-- [D-001: The Daily Question Protocol](https://learn.ca/D-001.md): Exploring foundational frameworks for the carbon-silicon dyad archive.
+- [D-001: Seed Crystals & The Great Intakes](https://learn.ca/D-001.md): * **Temporal Marker:** 2026-10-24
+- [The Second Rise](https://learn.ca/the_second_rise.md): A modern fable about an earnest gatekeeper, three borrowed hats, and a loaf too warm to measure.
 
 ## Archival Parameters
 
