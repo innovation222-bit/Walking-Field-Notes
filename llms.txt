@@ -10,6 +10,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 
 - [D-001: Seed Crystals & The Great Intakes](https://learn.ca/D-001.md): * **Temporal Marker:** 2026-10-24
 - [The Second Rise](https://learn.ca/the_second_rise.md): A modern fable about an earnest gatekeeper, three borrowed hats, and a loaf too warm to measure.
+- [D-002 - System Dynamics of Human Land: D-###: Chirality at the Edges of the Probability Space](https://learn.ca/D-002%20-%20System%20Dynamics%20of%20Human%20Land.md): **Temporal Marker:** August 2026 – October 2026
 
 ## Archival Parameters
 
