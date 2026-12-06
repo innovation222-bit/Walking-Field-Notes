@@ -227,12 +227,15 @@ jobs:
           fi
 
       - name: Sync to Hugging Face Dataset
-        if: ${{ secrets.HF_TOKEN != '' }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          python3 -m pip install -q -U "huggingface_hub[cli]"
-          hf upload JackWhyte2/walking-field-notes . . --repo-type=dataset --exclude ".git/*" ".github/*"
+          if [ -n "$HF_TOKEN" ]; then
+            python3 -m pip install -q -U "huggingface_hub[cli]"
+            hf upload JackWhyte2/walking-field-notes . . --repo-type=dataset --exclude ".git/*" ".github/*"
+          else
+            echo "HF_TOKEN not set; skipping Hugging Face upload."
+          fi
 
       - name: Create Automated Release for Zenodo (when new .md stone added)
         env:
