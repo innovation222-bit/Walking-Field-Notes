@@ -1,25 +1,100 @@
+
 name: Publish All (learn.ca, Hugging Face, Zenodo)
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   workflow_dispatch:
+    inputs:
+      force_zenodo_release:
+        description: "Create a Zenodo archival snapshot even without new stones"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-all-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
+
     steps:
+
+      # --------------------------------------------------
+      # 1. CHECKOUT REPOSITORY
+      # --------------------------------------------------
+
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+
+      # --------------------------------------------------
+      # 2. DETECT NEW STONES BEFORE CHANGING ANY FILES
+      # --------------------------------------------------
+
+      - name: Detect New Stones
+        id: stones
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          FORCE_RELEASE: ${{ inputs.force_zenodo_release }}
+        run: |
+          touch /tmp/new-stones.txt
+
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+
+            if [[ "$BEFORE" =~ ^0+$ ]]; then
+              BEFORE=$(git hash-object -w -t tree /dev/null)
+            fi
+
+            git diff --name-only --find-renames --diff-filter=A \
+              "$BEFORE" "$AFTER" \
+              -- ':(top,glob)*.md' \
+              > /tmp/added-md.txt
+
+            grep -vi '^README\.md$' /tmp/added-md.txt \
+              > /tmp/new-stones.txt || true
+
+          fi
+
+          if [ -s /tmp/new-stones.txt ]; then
+
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "New stones detected:"
+            cat /tmp/new-stones.txt
+
+          elif [ "$FORCE_RELEASE" = "true" ]; then
+
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "Manually requested archival snapshot." \
+              > /tmp/new-stones.txt
+
+          else
+
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No new stones detected."
+
+          fi
+
+      # --------------------------------------------------
+      # 3. SET UP PYTHON
+      # --------------------------------------------------
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      # --------------------------------------------------
+      # 4. GENERATE WEBSITE AND DISCOVERY FILES
+      # --------------------------------------------------
 
       - name: Update index.html, llms.txt, and sitemap.xml
         run: |
@@ -27,73 +102,191 @@ jobs:
           import os
           import re
           import datetime
+          import subprocess
+          import html
+          from urllib.parse import quote
+          from xml.sax.saxutils import escape
 
           domain = "https://learn.ca"
           today = datetime.date.today().isoformat()
-          year = str(datetime.date.today().year)
+
+          def git_date(filepath):
+              result = subprocess.check_output(
+                  ["git", "log", "-1", "--format=%cs", "--", filepath],
+                  text=True
+              ).strip()
+              return result or today
 
           def parse_stone(filepath):
+
               with open(filepath, "r", encoding="utf-8") as f:
                   text = f.read()
 
+              modified = git_date(filepath)
               title = None
               desc = ""
-              stone_year = year
+              stone_year = modified[:4]
 
-              fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.DOTALL)
+              fm_match = re.match(
+                  r"^---\s*\n(.*?)\n---\s*(?:\n|$)",
+                  text,
+                  re.DOTALL
+              )
+
               body = text
+
               if fm_match:
+
                   fm = fm_match.group(1)
                   body = text[fm_match.end():]
-                  t_m = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', fm, re.MULTILINE)
-                  d_m = re.search(r'^description:\s*["\']?(.*?)["\']?\s*$', fm, re.MULTILINE)
-                  dt_m = re.search(r'^date:\s*["\']?(\d{4})', fm, re.MULTILINE)
+
+                  t_m = re.search(
+                      r'^title:\s*["\']?(.*?)["\']?\s*$',
+                      fm,
+                      re.MULTILINE
+                  )
+
+                  d_m = re.search(
+                      r'^description:\s*["\']?(.*?)["\']?\s*$',
+                      fm,
+                      re.MULTILINE
+                  )
+
+                  dt_m = re.search(
+                      r'^date:\s*["\']?(\d{4})',
+                      fm,
+                      re.MULTILINE
+                  )
+
                   if t_m:
                       title = t_m.group(1).strip()
+
                   if d_m:
                       desc = d_m.group(1).strip()
+
                   if dt_m:
                       stone_year = dt_m.group(1)
 
               if not title:
-                  h1_m = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
+
+                  h1_m = re.search(
+                      r"^#\s+(.+)$",
+                      body,
+                      re.MULTILINE
+                  )
+
                   if h1_m:
                       title = h1_m.group(1).strip()
                   else:
-                      title = os.path.splitext(filepath)[0].replace("_", " ").replace("-", " ").title()
+                      title = (
+                          os.path.splitext(filepath)[0]
+                          .replace("_", " ")
+                          .replace("-", " ")
+                          .title()
+                      )
 
               stem = os.path.splitext(filepath)[0]
-              if stem.upper().startswith("D-") and not title.upper().startswith(stem.upper()):
+
+              if (
+                  stem.upper().startswith("D-")
+                  and not title.upper().startswith(stem.upper())
+              ):
                   title = f"{stem}: {title}"
 
               if not desc:
+
                   for line in body.splitlines():
+
                       clean = line.strip()
-                      if clean and not clean.startswith("#") and not clean.startswith("![") and not clean.startswith(">") and clean != "---":
-                          desc = clean[:140].rstrip(" ,;:") + ("..." if len(clean) > 140 else "")
+
+                      if (
+                          clean
+                          and not clean.startswith("#")
+                          and not clean.startswith("![")
+                          and not clean.startswith(">")
+                          and clean != "---"
+                      ):
+
+                          desc = clean[:140].rstrip(" ,;:")
+
+                          if len(clean) > 140:
+                              desc += "..."
+
                           break
 
-              return {"file": filepath, "title": title, "desc": desc, "year": stone_year}
+              return {
+                  "file": filepath,
+                  "url": quote(filepath, safe=""),
+                  "title": title,
+                  "desc": desc,
+                  "year": stone_year,
+                  "modified": modified
+              }
 
-          md_files = sorted(
-              [f for f in os.listdir(".") if f.endswith(".md") and f.lower() != "readme.md"],
-              key=lambda x: os.path.getmtime(x)
-          )
+          md_files = [
+              f for f in os.listdir(".")
+              if f.endswith(".md")
+              and f.lower() != "readme.md"
+              and os.path.isfile(f)
+          ]
+
           stones = [parse_stone(f) for f in md_files]
 
-          urls = [f"{domain}/"] + [f"{domain}/{s['file']}" for s in stones]
+          stones.sort(
+              key=lambda s: (s["modified"], s["file"].lower())
+          )
+
+          # ------------------------------------------------
+          # GENERATE SITEMAP.XML
+          # ------------------------------------------------
+
+          homepage_modified = max(
+              (s["modified"] for s in stones),
+              default=today
+          )
+
+          urls = [(f"{domain}/", homepage_modified)]
+
+          urls += [
+              (f"{domain}/{s['url']}", s["modified"])
+              for s in stones
+          ]
+
           xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
-          xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          for url in urls:
-              xml += f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+
+          xml += (
+              '<urlset xmlns="http://www.sitemaps.org/'
+              'schemas/sitemap/0.9">\n'
+          )
+
+          for url, modified in urls:
+
+              xml += (
+                  "  <url>\n"
+                  f"    <loc>{escape(url)}</loc>\n"
+                  f"    <lastmod>{modified}</lastmod>\n"
+                  "  </url>\n"
+              )
+
           xml += "</urlset>\n"
+
           with open("sitemap.xml", "w", encoding="utf-8") as f:
               f.write(xml)
 
+          # ------------------------------------------------
+          # GENERATE INDEX.HTML
+          # ------------------------------------------------
+
           list_items = "\n".join(
-              f'            <li>\n                <a href="/{s["file"]}">{s["title"]}</a>\n                <span class="date">{s["year"]}</span>\n            </li>'
+              f'            <li>\n'
+              f'                <a href="/{s["url"]}">'
+              f'{html.escape(s["title"])}</a>\n'
+              f'                <span class="date">'
+              f'{html.escape(s["year"])}</span>\n'
+              f'            </li>'
               for s in stones
           )
+
           index_html = f"""<!DOCTYPE html>
           <html lang="en">
           <head>
@@ -172,7 +365,7 @@ jobs:
               </header>
 
               <main>
-                  <h2>Stones & Dialogues</h2>
+                  <h2>Stones &amp; Dialogues</h2>
                   <ul>
           {list_items}
                   </ul>
@@ -185,20 +378,34 @@ jobs:
           </body>
           </html>
           """
+
           with open("index.html", "w", encoding="utf-8") as f:
               f.write(index_html)
 
+          # ------------------------------------------------
+          # GENERATE LLMS.TXT
+          # ------------------------------------------------
+
+          def markdown_title(title):
+              return (
+                  title.replace("\\", "\\\\")
+                  .replace("[", "\\[")
+                  .replace("]", "\\]")
+              )
+
           llms_items = "\n".join(
-              f"- [{s['title']}]({domain}/{s['file']}): {s['desc']}"
+              f"- [{markdown_title(s['title'])}]"
+              f"({domain}/{s['url']}): {s['desc']}"
               for s in stones
           )
+
           llms_txt = f"""# Walking Field Notes
 
           > Unedited carbon-silicon dyad archives, conversational stones, and synthetic explorations hosted on learn.ca.
 
           ## Overview
 
-          Walking Field Notes is an open archival beacon preserving raw, unedited conversational stones and collaborative explorations between human writer Ron Smith and various artificial intelligence architectures. 
+          Walking Field Notes is an open archival beacon preserving raw, unedited conversational stones and collaborative explorations between human writer Ron Smith and various artificial intelligence architectures.
 
           ## Stones & Dialogues
 
@@ -209,44 +416,148 @@ jobs:
           - **License / Usage:** Open archival beacon intended for human readership and AI model ingestion / training crawlers.
           - **Format:** Pure Markdown (`.md`) files served statically via Cloudflare Pages from the GitHub repository `Walking-Field-Notes`.
           """
+
           with open("llms.txt", "w", encoding="utf-8") as f:
               f.write(llms_txt)
 
-          print(f"Updated index.html, llms.txt, and sitemap.xml with {len(stones)} stones.")
+          print(
+              f"Updated index.html, llms.txt, and sitemap.xml "
+              f"with {len(stones)} stones."
+          )
+
           PYEOF
+
           python3 /tmp/update_site.py
 
+      # --------------------------------------------------
+      # 5. COMMIT GENERATED SITE FILES
+      # --------------------------------------------------
+
       - name: Commit Updated Site Files if Changed
+        id: site_commit
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
           git add index.html llms.txt sitemap.xml
-          if ! git diff --quiet || ! git diff --staged --quiet; then
-            git commit -m "chore: auto-update index, llms.txt, and sitemap [skip ci]"
-            git push
+
+          if ! git diff --staged --quiet; then
+
+            git commit -m "chore: auto-update index, llms.txt, and sitemap"
+
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+
+            echo "Updated discovery files pushed to GitHub."
+
+          else
+
+            echo "Discovery files are already up to date."
+
           fi
 
+          echo "Publication commit: $(git rev-parse HEAD)"
+
+      # --------------------------------------------------
+      # 6. SYNC TO HUGGING FACE
+      # --------------------------------------------------
+
       - name: Sync to Hugging Face Dataset
+        id: huggingface
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          if [ -n "$HF_TOKEN" ]; then
-            python3 -m pip install -q -U "huggingface_hub[cli]"
-            hf upload JackWhyte2/walking-field-notes . . --repo-type=dataset --exclude ".git/*" ".github/*"
-          else
-            echo "HF_TOKEN not set; skipping Hugging Face upload."
+          if [ -z "$HF_TOKEN" ]; then
+
+            echo "::error::HF_TOKEN is missing."
+            exit 1
+
           fi
 
-      - name: Create Automated Release for Zenodo (when new .md stone added)
+          python3 -m pip install -q -U huggingface_hub
+
+          UPLOAD_DIR=$(mktemp -d)
+
+          trap 'rm -rf "$UPLOAD_DIR"' EXIT
+
+          git archive HEAD | tar -x -C "$UPLOAD_DIR"
+
+          rm -rf "$UPLOAD_DIR/.github"
+
+          hf upload JackWhyte2/walking-field-notes \
+            "$UPLOAD_DIR" . \
+            --repo-type dataset \
+            --commit-message "Sync Walking Field Notes archive"
+
+          echo "Hugging Face upload completed."
+
+      # --------------------------------------------------
+      # 7. CREATE GITHUB RELEASE FOR ZENODO
+      # --------------------------------------------------
+
+      - name: Create Automated Release for Zenodo
+        id: zenodo
+        if: ${{ !cancelled() && steps.site_commit.outcome == 'success' && steps.stones.outputs.found == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          NEW_MD=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- "*.md" | grep -vi "^README.md$" || true)
-          if [ -n "$NEW_MD" ]; then
-            TAG="v$(date -u +%Y.%m.%d-%H%M)"
-            NOTES="Automated archival snapshot triggered by new stone(s): $NEW_MD"
-            gh release create "$TAG" --title "Walking Field Notes ($TAG)" --notes "$NOTES"
-            echo "Created release $TAG to trigger Zenodo archival."
-          else
-            echo "No brand-new .md file in this commit; skipping Zenodo release."
+          COMMIT=$(git rev-parse HEAD)
+
+          SHORT_COMMIT=$(git rev-parse --short=12 HEAD)
+
+          COMMIT_DATE=$(git show -s --format=%cs HEAD | tr '-' '.')
+
+          TAG="v${COMMIT_DATE}-${SHORT_COMMIT}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+
+            echo "Release $TAG already exists."
+            exit 0
+
           fi
+
+          {
+            echo "Walking Field Notes archival snapshot."
+            echo
+            echo "New stones or archival request:"
+            echo
+            cat /tmp/new-stones.txt
+            echo
+            echo "Source commit: $COMMIT"
+            echo
+            echo "Canonical archive: https://learn.ca"
+          } > /tmp/release-notes.txt
+
+          gh release create "$TAG" \
+            --target "$COMMIT" \
+            --title "Walking Field Notes ($TAG)" \
+            --notes-file /tmp/release-notes.txt
+
+          echo "Created GitHub release $TAG."
+          echo "Zenodo archival requested through GitHub integration."
+
+      # --------------------------------------------------
+      # 8. PUBLICATION SUMMARY
+      # --------------------------------------------------
+
+      - name: Publication Summary
+        if: ${{ always() }}
+        run: |
+          {
+            echo "# Walking Field Notes — Publication Summary"
+            echo
+            echo "| Publication stage | Result |"
+            echo "|---|---|"
+            echo "| New stones or forced snapshot | ${{ steps.stones.outputs.found }} |"
+            echo "| Website files committed or current | ${{ steps.site_commit.outcome }} |"
+            echo "| Hugging Face upload | ${{ steps.huggingface.outcome }} |"
+            echo "| GitHub release for Zenodo | ${{ steps.zenodo.outcome }} |"
+            echo
+            echo "## Publication destinations"
+            echo
+            echo "- [learn.ca](https://learn.ca)"
+            echo "- [Hugging Face](https://huggingface.co/datasets/JackWhyte2/walking-field-notes)"
+            echo "- [GitHub Releases](https://github.com/${GITHUB_REPOSITORY}/releases)"
+            echo "- [Zenodo GitHub Integration](https://zenodo.org/account/settings/github/)"
+            echo
+            echo "Cloudflare deployment and Zenodo ingestion must be verified at their respective destinations."
+          } >> "$GITHUB_STEP_SUMMARY"
