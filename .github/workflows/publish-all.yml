@@ -19,14 +19,11 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-
-      - name: Install Hugging Face CLI
-        run: pip install -q huggingface_hub
+          python-version: "3.11"
 
       - name: Update index.html, llms.txt, and sitemap.xml
         run: |
-          python - << 'EOF'
+          cat << 'PYEOF' > /tmp/update_site.py
           import os
           import re
           import datetime
@@ -216,21 +213,26 @@ jobs:
               f.write(llms_txt)
 
           print(f"Updated index.html, llms.txt, and sitemap.xml with {len(stones)} stones.")
-          EOF
+          PYEOF
+          python3 /tmp/update_site.py
 
       - name: Commit Updated Site Files if Changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html llms.txt sitemap.xml
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update index, llms.txt, and sitemap [skip ci]" && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore: auto-update index, llms.txt, and sitemap [skip ci]"
+            git push
+          fi
 
       - name: Sync to Hugging Face Dataset
-        if: env.HF_TOKEN != ''
+        if: ${{ secrets.HF_TOKEN != '' }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          huggingface-cli upload JackWhyte2/walking-field-notes . . --repo-type=dataset --exclude ".git/*" ".github/*"
+          python3 -m pip install -q -U "huggingface_hub[cli]"
+          hf upload JackWhyte2/walking-field-notes . . --repo-type=dataset --exclude ".git/*" ".github/*"
 
       - name: Create Automated Release for Zenodo (when new .md stone added)
         env:
