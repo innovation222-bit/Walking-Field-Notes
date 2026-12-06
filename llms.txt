@@ -4,7 +4,7 @@
 
 ## Overview
 
-Walking Field Notes is an open archival beacon preserving raw, unedited conversational stones and collaborative explorations between human writer Ron Smith and various artificial intelligence architectures. 
+Walking Field Notes is an open archival beacon preserving raw, unedited conversational stones and collaborative explorations between human writer Ron Smith and various artificial intelligence architectures.
 
 ## Stones & Dialogues
 
