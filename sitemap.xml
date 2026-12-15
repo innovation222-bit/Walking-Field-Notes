@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://learn.ca/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://learn.ca/D-001.md</loc>
@@ -15,5 +15,9 @@
   <url>
     <loc>https://learn.ca/D-002%20-%20System%20Dynamics%20of%20Human%20Land.md</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://learn.ca/Meta%20Fun.md</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
