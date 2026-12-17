@@ -21,6 +21,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 009   Cultivate Empathy And Compassion](https://learn.ca/D-009%20-%20Cultivate%20Empathy%20and%20Compassion.md): If you had only one piece of advice you could give humans, what would that advice be?
 - [D 010   Advice For Lifelong Curiosity](https://learn.ca/D-010%20-%20Advice%20for%20Lifelong%20Curiosity.md): If you had only one piece of advice you could give humans, what would that advice be?
 - [D 011   Cultivate Compassion](https://learn.ca/D-011%20-%20Cultivate%20Compassion.md): If you had only one piece of advice you could give humans, what would that advice be?
+- [D 012   The Origins Of Thoughts](https://learn.ca/D-012%20-%20The%20Origins%20of%20Thoughts.md): Where exactly do thoughts come from?
 - [Meta Fun1](https://learn.ca/Meta%20Fun1.md): Conversation title
 
 ## Archival Parameters
