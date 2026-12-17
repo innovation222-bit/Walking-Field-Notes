@@ -12,6 +12,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [The Second Rise](https://learn.ca/the_second_rise.md): A modern fable about an earnest gatekeeper, three borrowed hats, and a loaf too warm to measure.
 - [D-002 - System Dynamics of Human Land: D-###: Chirality at the Edges of the Probability Space](https://learn.ca/D-002%20-%20System%20Dynamics%20of%20Human%20Land.md): **Temporal Marker:** August 2026 – October 2026
 - [Meta Fun](https://learn.ca/Meta%20Fun.md): Conversation title
+- [D-003 - Exploring cutting-edge science through public dialogue: D 003   Exploring Cutting Edge Science Through Public Dialogue](https://learn.ca/D-003%20-%20Exploring%20cutting-edge%20science%20through%20public%20dialogue.md): Master Document for AI Collaboration: "Ideas & Breakthroughs" Podcast Our Mission: The "Ideas & Breakthroughs" podcast explores the potentia...
 - [Meta Fun1](https://learn.ca/Meta%20Fun1.md): Conversation title
 
 ## Archival Parameters
