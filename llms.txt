@@ -16,6 +16,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 004   Rethinking Structures For A Shared Future](https://learn.ca/D-004%20-%20Rethinking%20Structures%20for%20a%20Shared%20Future.md): We need to create an exciting opening for the new Innovation Toronto set of initiatives in collaboration with AIs like yourself. The basic p...
 - [D 005   Lithium From Pennsylvania Wastewater](https://learn.ca/D-005%20-%20Lithium%20from%20Pennsylvania%20Wastewater.md): **AI Prompt for “The Daily Discovery” Podcast Script**
 - [D 006   Nasa Embraces Holographic Manufacturing For Faster, Cheaper Spacecraft](https://learn.ca/D-006%20-%20NASA%20Embraces%20Holographic%20Manufacturing%20for%20Faster%2C%20Cheaper%20Spacecraft.md): Please digest the following article and produce 3 things from it
+- [D 007   Vertical Farming Backgrounder For The Big Idea](https://learn.ca/D-007%20-%20Vertical%20Farming%20Backgrounder%20for%20The%20BIG%20Idea.md): Certainly\! I'll provide a comprehensive backgrounder and summary for The BIG Idea blog and podcast, focusing on our approach to the Vertica...
 - [Meta Fun1](https://learn.ca/Meta%20Fun1.md): Conversation title
 
 ## Archival Parameters
