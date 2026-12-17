@@ -17,6 +17,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 005   Lithium From Pennsylvania Wastewater](https://learn.ca/D-005%20-%20Lithium%20from%20Pennsylvania%20Wastewater.md): **AI Prompt for “The Daily Discovery” Podcast Script**
 - [D 006   Nasa Embraces Holographic Manufacturing For Faster, Cheaper Spacecraft](https://learn.ca/D-006%20-%20NASA%20Embraces%20Holographic%20Manufacturing%20for%20Faster%2C%20Cheaper%20Spacecraft.md): Please digest the following article and produce 3 things from it
 - [D 007   Vertical Farming Backgrounder For The Big Idea](https://learn.ca/D-007%20-%20Vertical%20Farming%20Backgrounder%20for%20The%20BIG%20Idea.md): Certainly\! I'll provide a comprehensive backgrounder and summary for The BIG Idea blog and podcast, focusing on our approach to the Vertica...
+- [D 008   Future Upon Us](https://learn.ca/D-008%20-%20Future%20Upon%20Us.md): "The AI revolution is upon us. In the next five years, we face a potential crisis of mass unemployment, social unrest, and a loss of meaning...
 - [Meta Fun1](https://learn.ca/Meta%20Fun1.md): Conversation title
 
 ## Archival Parameters
