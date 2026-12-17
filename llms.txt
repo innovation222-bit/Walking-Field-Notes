@@ -25,6 +25,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 013   Analyzing Political Platforms' Impacts](https://learn.ca/D-013%20-%20Analyzing%20Political%20Platforms%27%20Impacts.md): As you know, there is an election coming to the U.S. in November. It is a battle between 2 sides for the most hearts and minds and finally t...
 - [D 014   Harnessing The Sun'S Power From Space](https://learn.ca/D-014%20-%20Harnessing%20the%20Sun%27s%20Power%20from%20Space.md): * **The Basics:**
 - [D 015   Bacterial Batteries  Harnessing Soil Energy](https://learn.ca/D-015%20-%20Bacterial%20Batteries_%20Harnessing%20Soil%20Energy.md): Certainly, I’ll craft an in-depth exploration of bacterial batteries that harvest energy from soil, incorporating real-time examples, specul...
+- [D 016   Space Based Solar Power  The Future Of Clean Energy](https://learn.ca/D-016%20-%20Space-Based%20Solar%20Power_%20The%20Future%20of%20Clean%20Energy.md): **Topic: Space-based solar power**
 - [Meta Fun1](https://learn.ca/Meta%20Fun1.md): Conversation title
 
 ## Archival Parameters
