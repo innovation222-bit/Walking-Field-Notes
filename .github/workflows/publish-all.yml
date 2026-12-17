@@ -1,4 +1,3 @@
-
 name: Publish All (learn.ca, Hugging Face, Zenodo)
 
 on:
@@ -167,6 +166,18 @@ jobs:
                   if dt_m:
                       stone_year = dt_m.group(1)
 
+              # ------------------------------------------
+              # TITLE SELECTION
+              #
+              # Priority:
+              # 1. Explicit frontmatter title
+              # 2. First Markdown H1 heading
+              # 3. Filename fallback
+              #
+              # Never combine filename and heading.
+              # Preserve original document content.
+              # ------------------------------------------
+
               if not title:
 
                   h1_m = re.search(
@@ -185,13 +196,9 @@ jobs:
                           .title()
                       )
 
-              stem = os.path.splitext(filepath)[0]
-
-              if (
-                  stem.upper().startswith("D-")
-                  and not title.upper().startswith(stem.upper())
-              ):
-                  title = f"{stem}: {title}"
+              # ------------------------------------------
+              # DESCRIPTION SELECTION
+              # ------------------------------------------
 
               if not desc:
 
@@ -543,7 +550,7 @@ jobs:
         if: ${{ always() }}
         run: |
           {
-            echo "# Walking Field Notes — Publication Summary"
+            echo "# Walking Field Notes - Publication Summary"
             echo
             echo "| Publication stage | Result |"
             echo "|---|---|"
