@@ -48,6 +48,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 035   Distinguishing Intelligence And Intellect](https://learn.ca/D-035%20-%20Distinguishing%20Intelligence%20and%20Intellect.md): How do you view the difference between intelligence and intellect?
 - [D 036   Limitations Of Ai Code Generation](https://learn.ca/D-036%20-%20Limitations%20of%20AI%20Code%20Generation.md): This is carrying on from a deep previous conversation.
 - [D 037   Continuing Discussion On Intelligence And Ai](https://learn.ca/D-037%20-%20Continuing%20Discussion%20on%20Intelligence%20and%20AI.md): This is a summary of a previous conversation between us fyi.  I'd like to continue with more questions please.
+- [D 038   Collaborative Ai Governance](https://learn.ca/D-038%20-%20Collaborative%20AI%20Governance.md): World Votes. Building on our previous conversations around engagement, equality and fairness in determining the shape and trajectory of your...
 
 ## Archival Parameters
 
