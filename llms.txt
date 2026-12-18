@@ -46,6 +46,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 033   The Difference Between Intelligence And Intellect](https://learn.ca/D-033%20-%20The%20Difference%20Between%20Intelligence%20and%20Intellect.md): How do you view the difference between intelligence and intellect?
 - [D 034   Exploring The Evolving Human Ai Relationship](https://learn.ca/D-034%20-%20Exploring%20the%20Evolving%20Human-AI%20Relationship.md): In your view, what is the current relationship between humans and AIs? Please go back into your database, look at the most current online ar...
 - [D 035   Distinguishing Intelligence And Intellect](https://learn.ca/D-035%20-%20Distinguishing%20Intelligence%20and%20Intellect.md): How do you view the difference between intelligence and intellect?
+- [D 036   Limitations Of Ai Code Generation](https://learn.ca/D-036%20-%20Limitations%20of%20AI%20Code%20Generation.md): This is carrying on from a deep previous conversation.
 
 ## Archival Parameters
 
