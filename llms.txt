@@ -45,6 +45,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 032   Customized Lab Grown Meat For Space Exploration](https://learn.ca/D-032%20-%20Customized%20Lab-Grown%20Meat%20for%20Space%20Exploration.md): The Discovery: Lab-grown meat becomes widely available and affordable.
 - [D 033   The Difference Between Intelligence And Intellect](https://learn.ca/D-033%20-%20The%20Difference%20Between%20Intelligence%20and%20Intellect.md): How do you view the difference between intelligence and intellect?
 - [D 034   Exploring The Evolving Human Ai Relationship](https://learn.ca/D-034%20-%20Exploring%20the%20Evolving%20Human-AI%20Relationship.md): In your view, what is the current relationship between humans and AIs? Please go back into your database, look at the most current online ar...
+- [D 035   Distinguishing Intelligence And Intellect](https://learn.ca/D-035%20-%20Distinguishing%20Intelligence%20and%20Intellect.md): How do you view the difference between intelligence and intellect?
 
 ## Archival Parameters
 
