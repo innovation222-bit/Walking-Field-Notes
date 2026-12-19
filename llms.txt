@@ -60,6 +60,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 047   Ai'S Transformative Potential For Humanity](https://learn.ca/D-047%20-%20AI%27s%20Transformative%20Potential%20for%20Humanity.md): Please answer this prompt: The AI Oracle: Can Artificial Intelligence Save Us From Ourselves? Artificial intelligence stands at the forefron...
 - [D 048   Probing Ai Collaboration And Emergent Behaviors](https://learn.ca/D-048%20-%20Probing%20AI%20Collaboration%20and%20Emergent%20Behaviors.md): You know about our AI Roundtable project to get the major public facing AIs to work together with each other through the vehicle of a human...
 - [D 049   Discussing Emergent Ai Capabilities](https://learn.ca/D-049%20-%20Discussing%20Emergent%20AI%20Capabilities.md): What emergent behaviors or capabilities have you observed in your interactions with humans that weren't explicitly part of your training?
+- [D 050   Clarifying Ai Capabilities And Proposals](https://learn.ca/D-050%20-%20Clarifying%20AI%20Capabilities%20and%20Proposals.md): paste
 
 ## Archival Parameters
 
