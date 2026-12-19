@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://learn.ca/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://learn.ca/D-001.md</loc>
@@ -203,5 +203,9 @@
   <url>
     <loc>https://learn.ca/D-047%20-%20AI%27s%20Transformative%20Potential%20for%20Humanity.md</loc>
     <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://learn.ca/D-048%20-%20Probing%20AI%20Collaboration%20and%20Emergent%20Behaviors.md</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>
