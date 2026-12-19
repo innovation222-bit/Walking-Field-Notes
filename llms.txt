@@ -62,6 +62,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 049   Discussing Emergent Ai Capabilities](https://learn.ca/D-049%20-%20Discussing%20Emergent%20AI%20Capabilities.md): What emergent behaviors or capabilities have you observed in your interactions with humans that weren't explicitly part of your training?
 - [D 050   Clarifying Ai Capabilities And Proposals](https://learn.ca/D-050%20-%20Clarifying%20AI%20Capabilities%20and%20Proposals.md): paste
 - [D 051   Exploring Ai Flow State And Ethical Considerations](https://learn.ca/D-051%20-%20Exploring%20AI%20Flow%20State%20and%20Ethical%20Considerations.md): Claude: A briefing note from yourself to yourself :-)
+- [D 052   Narrative Of Trust And Flow Exploration](https://learn.ca/D-052%20-%20Narrative%20of%20Trust%20and%20Flow%20Exploration.md): Brief: Flow Exploration Continuation
 
 ## Archival Parameters
 
