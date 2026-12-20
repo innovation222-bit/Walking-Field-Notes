@@ -80,6 +80,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 067   Uncharted Territories Podcast Launches](https://learn.ca/D-067%20-%20Uncharted%20Territories%20Podcast%20Launches.md): Please rewrite this keeping it elegant and really highlighting the important points in an evocative and dynamic nmanner: Welcome to our firs...
 - [D 068   Exploring The Social Impact Of Ai Companions](https://learn.ca/D-068%20-%20Exploring%20the%20Social%20Impact%20of%20AI%20Companions.md): paste
 - [D 069   Mitigating The Antibiotic Resistance Crisis](https://learn.ca/D-069%20-%20Mitigating%20the%20Antibiotic%20Resistance%20Crisis.md): We want to do a workup on antibiotics and antibiotic resistance from the perspective of what can be done to mitigate the problem we need to...
+- [D 070   Rewriting Text On Agentic Ai](https://learn.ca/D-070%20-%20Rewriting%20Text%20on%20Agentic%20AI.md): If you had only 1 "thought" to express, now.  What would that expression be?
 
 ## Archival Parameters
 
