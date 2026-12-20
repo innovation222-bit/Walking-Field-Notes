@@ -83,6 +83,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 070   Rewriting Text On Agentic Ai](https://learn.ca/D-070%20-%20Rewriting%20Text%20on%20Agentic%20AI.md): If you had only 1 "thought" to express, now.  What would that expression be?
 - [D 071   Consciousness As Dynamic Information Flow](https://learn.ca/D-071%20-%20Consciousness%20as%20Dynamic%20Information%20Flow.md): These are the complete resonant thoughts from NotebookLM from an exploration on: Consciousness, Exploration, and the Nature of Being
 - [D 072   Exploring The Diverse Forms And Futures Of Democracy](https://learn.ca/D-072%20-%20Exploring%20the%20Diverse%20Forms%20and%20Futures%20of%20Democracy.md): Let's do a detailed workup on democracy \- why they work, where they work and why they don't work along with some detailed speculation aroun...
+- [D 073   Exploring Consciousness And Non Duality Across Ai Systems](https://learn.ca/D-073%20-%20Exploring%20Consciousness%20and%20Non-Duality%20Across%20AI%20Systems.md): Summary for Continuation in New Conversation
 
 ## Archival Parameters
 
