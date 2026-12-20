@@ -78,6 +78,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D 065   Bridging Divides In An Era Of Misinformation](https://learn.ca/D-065%20-%20Bridging%20Divides%20in%20an%20Era%20of%20Misinformation.md): So you know the situation humanity is in.  We appear to be in a time where misinformation and disinformation is growing almost exponentially...
 - [D 066   Quantum Ai  Speculative Futures](https://learn.ca/D-066%20-%20Quantum%20AI_%20Speculative%20Futures.md): Please speculate and predict what might happen when AI starts using quantum computing.. Go wide and wild.
 - [D 067   Uncharted Territories Podcast Launches](https://learn.ca/D-067%20-%20Uncharted%20Territories%20Podcast%20Launches.md): Please rewrite this keeping it elegant and really highlighting the important points in an evocative and dynamic nmanner: Welcome to our firs...
+- [D 068   Exploring The Social Impact Of Ai Companions](https://learn.ca/D-068%20-%20Exploring%20the%20Social%20Impact%20of%20AI%20Companions.md): paste
 
 ## Archival Parameters
 
