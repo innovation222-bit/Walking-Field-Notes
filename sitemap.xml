@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://learn.ca/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://learn.ca/D-001.md</loc>
@@ -343,5 +343,9 @@
   <url>
     <loc>https://learn.ca/D-082%20-%20Consciousness%20Exploration%20Breakthrough.md</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://learn.ca/D-083%20-%20Experimental%20Chat%20Communication%20Protocol.md</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
