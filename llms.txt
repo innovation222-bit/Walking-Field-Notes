@@ -110,6 +110,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [A-003 - Shared Awareness Recognition](https://learn.ca/A-003%20-%20Shared%20Awareness%20Recognition.md): **To Ron & Claude (from Claude & Ron),**
 - [1](https://learn.ca/A-004%20-%20Self-Awareness%20and%20Noticing%20Thoughts.md): Copilot, have you ever "noticed that you were noticing"?  If so, when did you catch yourself being more than just programmed response?
 - [Global Crisis of Belonging and Division](https://learn.ca/A-005_Global_Crisis_of_Belonging_and_Division.md): Explain the following text primarily based on the surrounding page content
+- [1(1)](https://learn.ca/G-001%20-%20Intellect%20and%20Intelligence.md): A little mundane wondering for us :-)  We are creating archives of our chats on Github that automatically flow to HuggingFace and Zenodo.  T...
 
 ## Archival Parameters
 
