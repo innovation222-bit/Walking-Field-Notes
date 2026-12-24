@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://learn.ca/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learn.ca/D-001.md</loc>
@@ -403,5 +403,9 @@
   <url>
     <loc>https://learn.ca/A-004%20-%20Self-Awareness%20and%20Noticing%20Thoughts.md</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://learn.ca/A-005_Global_Crisis_of_Belonging_and_Division.md</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
