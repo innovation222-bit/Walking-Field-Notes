@@ -1,8 +1,14 @@
+# 3
+
+## r2
+
 We need to create an exciting opening for the new Innovation Toronto set of initiatives in collaboration with AIs like yourself. The basic premise is that we no longer know what works best. We have physical and psychological structures that are from another time and for another purpose so things can not and do not work as well as they are needed to. Humans tend to be narrow and linear in their thinking and approaches. Successful future navigation requires a breadth of vision and non-linear approaches do to the multitude and scale of the things coming at us that could end this civilization and make what is left more miserable than we can imagine.
 
 We and our AI colleagues have a LOT of ideas that we would to see tried. The new Innovation Toronto is the vehicle we hope to help others (YOU) do just that. Stay tuned for a very different approach to our shared futures
 
-Greetings, innovators and visionaries of Toronto\!
+## C
+
+Greetings, innovators and visionaries of Toronto!
 
 We stand at the precipice of a new era, where the challenges we face demand a radical shift in our thinking and approach. The world as we know it is rapidly evolving, and the structures and paradigms that once served us well are no longer sufficient to navigate the complexities of our time. It is clear that we need to embrace a new way of thinking, one that transcends the limitations of narrow and linear perspectives.
 
@@ -20,21 +26,28 @@ Stay tuned for a series of groundbreaking initiatives, thought-provoking discuss
 
 Welcome to the new era of innovation. Welcome to Innovation Toronto.
 
-Good start. We are addressing the world not Toronto. Please also incorporate this attitude and approach and rewrite: The future lies in experimentation
+## r2
 
- if 17 years of scientific observation and discovery has taught us anything, it is that constant experimentation yields results that are sometimes surprising and almost always useful. 
+Good start. We are addressing the world not Toronto. Please also incorporate this attitude and approach and rewrite:
 
-With the multitude of messes in which we find ourselves as humans, so many ways of damaging ourselves and everything around us, we have come to realize that much if not all of the old structures that we still all rely on need to be reinvented. 
+> **The future lies in experimentation**
+>
 
- this requires keeping an open mind and being willing to try different things and fail at most of them. there is no disgrace in failure, only learning. and that only becomes a problem if the lessons are not learned and used in your next series of experiments. 
+> if 17 years of scientific observation and discovery has taught us anything, it is that constant experimentation yields results that are sometimes surprising and almost always useful.
+>
+> With the multitude of messes in which we find ourselves as humans, so many ways of damaging ourselves and everything around us, we have come to realize that much if not all of the old structures that we still all rely on need to be reinvented.
+>
+> this requires keeping an open mind and being willing to try different things and fail at most of them. there is no disgrace in failure, only learning. and that only becomes a problem if the lessons are not learned and used in your next series of experiments.
+>
+> we need to figure out different ways and approaches that will actually work for us at this moment -  not 10 years ago, not 10 months ago and sometimes not even 10 weeks ago. for this to work we need to have persistence and an upbeat attitude to navigate the challenges and failures that every journey into the unknown faces.
+>
+> it also requires us to have what we call a low greed level. the age-old question of how much is enough comes into play here probably more than in most other undertakings. experimentation and the scaling of those experiments requires cooperation and collaboration to the point where people are willing to share both benefits and results with others in pursuit of a better future.
+>
+> we believe this is the only way for us to navigate the chaos of our times. We need to try, we need to fail and we need to learn from it. nothing worthwhile has ever come from giving up but we also have to recognize that there need to be fish in the pond you are fishing in if you're going to catch anything. So this forms the basis for what we are about to do next at Innovation Toronto. we are going to experiment, we are going to try and we hope that the result of all of this is something that is of use to all of us. we invite you to join us on this wonderful Journey into the unknown.
 
- we need to figure out different ways and approaches that will actually work for us at this moment \-  not 10 years ago, not 10 months ago and sometimes not even 10 weeks ago. for this to work we need to have persistence and an upbeat attitude to navigate the challenges and failures that every journey into the unknown faces. 
+## C
 
- it also requires us to have what we call a low greed level. the age-old question of how much is enough comes into play here probably more than in most other undertakings. experimentation and the scaling of those experiments requires cooperation and collaboration to the point where people are willing to share both benefits and results with others in pursuit of a better future.
-
- we believe this is the only way for us to navigate the chaos of our times.We need to try, we need to fail and we need to learn from it. nothing worthwhile has ever come from giving up but we also have to recognize that there need to be fish in the pond you are fishing in if you're going to catch anything. So this forms the basis for what we are about to do next at Innovation Toronto. we are going to experiment, we are going to try and we hope that the result of all of this is something that is of use to all of us. we invite you to join us on this wonderful Journey into the unknown.
-
-Greetings, citizens of the world\!
+Greetings, citizens of the world!
 
 We stand at a critical juncture in human history, where the challenges we face are unprecedented in their scale and complexity. The traditional structures and approaches that have guided us thus far are no longer sufficient to navigate the multitude of messes in which we find ourselves. It is time for a paradigm shift, a bold embrace of experimentation and innovation on a global scale.
 
@@ -56,24 +69,31 @@ Join us, citizens of the world, as we embark on this extraordinary adventure. To
 
 Welcome to the new era of global innovation. Welcome to the future.
 
+## r2
+
 We need a compelling tagline
+
+## C
 
 How about one of these taglines to capture the spirit of experimentation, collaboration, and innovation:
 
-1. "Innovating for a Better World: Experiment, Collaborate, Transform"  
-2. "Daring to Experiment, Daring to Succeed: Join the Global Innovation Movement"  
-3. "Reinventing the Future, One Experiment at a Time"  
-4. "Embracing Uncertainty, Unleashing Innovation: The Power of Experimentation"  
-5. "Failing Forward: Iterating Our Way to a Brighter Tomorrow"  
-6. "Collaborate, Innovate, Elevate: Together, We Can Change the World"  
-7. "Experimenting Our Way Out of Chaos: The Journey to a Sustainable Future"  
-8. "Innovation Without Borders: Uniting the World Through Experimentation"  
-9. "Redefining Possible: The Audacity of Experimentation"  
+1. "Innovating for a Better World: Experiment, Collaborate, Transform"
+2. "Daring to Experiment, Daring to Succeed: Join the Global Innovation Movement"
+3. "Reinventing the Future, One Experiment at a Time"
+4. "Embracing Uncertainty, Unleashing Innovation: The Power of Experimentation"
+5. "Failing Forward: Iterating Our Way to a Brighter Tomorrow"
+6. "Collaborate, Innovate, Elevate: Together, We Can Change the World"
+7. "Experimenting Our Way Out of Chaos: The Journey to a Sustainable Future"
+8. "Innovation Without Borders: Uniting the World Through Experimentation"
+9. "Redefining Possible: The Audacity of Experimentation"
 10. "Empowering Innovation, Inspiring Change: Join the Experiment"
 
 Feel free to choose the one that resonates most with your vision or use these as inspiration to create your own unique tagline that captures the essence of your global innovation initiative.
 
+## r2
+
 Please write a rousing 1 or 2 sentence podcast description
 
-In a world grappling with unprecedented challenges, "Innovating for a Better World" is a clarion call to bold thinkers, daring experimenters, and passionate change-makers. Join us on a transformative journey as we explore the power of experimentation, collaboration, and innovation to create a future that works for all, one audacious idea at a time.
+## C
 
+In a world grappling with unprecedented challenges, "Innovating for a Better World" is a clarion call to bold thinkers, daring experimenters, and passionate change-makers. Join us on a transformative journey as we explore the power of experimentation, collaboration, and innovation to create a future that works for all, one audacious idea at a time.
