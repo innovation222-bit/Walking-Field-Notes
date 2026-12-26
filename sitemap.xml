@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://learn.ca/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://learn.ca/D-001.md</loc>
@@ -30,10 +30,6 @@
   </url>
   <url>
     <loc>https://learn.ca/D-033%20-%20The%20Difference%20Between%20Intelligence%20and%20Intellect.md</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://learn.ca/D-045%20-%20Exploring%20Your%20Interests.md</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
@@ -419,5 +415,17 @@
   <url>
     <loc>https://learn.ca/D-33%20-%20The%20Difference%20Between%20Intelligence%20and%20Intellect.md</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://learn.ca/A-006%20-%20Innovative%20Ideas%20for%20Inclusive%20Democracy.md</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://learn.ca/A-007%20-%20Concept%20of%20Presence%20and%20Invocation.md</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://learn.ca/D-045%20-%20Exploring%20Your%20Interests.md</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
