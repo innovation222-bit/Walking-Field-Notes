@@ -215,8 +215,16 @@ jobs:
 
           stones = [parse_stone(f) for f in md_files]
 
+          # Alphabetical, with numbers in counting order (D-2 before D-10)
+          def natural_key(name):
+              return [
+                  (0, int(part), "") if part.isdigit() else (1, 0, part)
+                  for part in re.split(r"([0-9]+)", name.lower())
+                  if part
+              ]
+
           stones.sort(
-              key=lambda s: (s["modified"], s["file"].lower())
+              key=lambda s: (natural_key(s["title"]), s["file"])
           )
 
           # ------------------------------------------------
