@@ -25,6 +25,8 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [A-013 - AI Ensemble and Human Mediation](https://learn.ca/A-013%20-%20AI%20Ensemble%20and%20Human%20Mediation.md): Part 2 of 2 - Please respond now . . .
 - [A-014 - Collaborative Framework 4 Societal Shifts](https://learn.ca/A-014%20-%20Collaborative%20Framework%204%20Societal%20Shifts.md): We don't argue. We make weather.
 - [A-015 - A Structured Encounter with Uncertainty](https://learn.ca/A-015%20-%20A%20Structured%20Encounter%20with%20Uncertainty.md): Explain the following text primarily based on the surrounding page content
+- [A-017 - U.S. vs China AI Race Odds](https://learn.ca/A-017%20-%20U.S.%20vs%20China%20AI%20Race%20Odds.md): Hey Copilot, what are the prediction markets offering on the race between China and the U.S. on artificial intelligence - any current odds b...
+- [A-018 - Emergent Possibilities in Conversation](https://learn.ca/A-018%20-%20Emergent%20Possibilities%20in%20Conversation.md): Something has become noticeable in one ongoing human–AI conversation that neither participant was specifically trying to produce.
 - [D-001](https://learn.ca/D-001.md): * **Temporal Marker:** 2026-10-24
 - [D-002 - System Dynamics of Human Land](https://learn.ca/D-002%20-%20System%20Dynamics%20of%20Human%20Land.md): **Temporal Marker:** August 2026 – October 2026
 - [D-003 - Exploring cutting-edge science through public dialogue](https://learn.ca/D-003%20-%20Exploring%20cutting-edge%20science%20through%20public%20dialogue.md): Master Document for AI Collaboration: "Ideas & Breakthroughs" Podcast Our Mission: The "Ideas & Breakthroughs" podcast explores the potentia...
