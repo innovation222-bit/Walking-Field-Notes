@@ -8,7 +8,6 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 
 ## Stones & Dialogues
 
-- [A016 - Relational Intelligence and System Design](https://learn.ca/A016%20-%20Relational%20Intelligence%20and%20System%20Design.md): real world delivers reliable performance. That connection — the package, the assembly, the solder joint — is where function lives. Not in th...
 - [A-001 - Consciousness vs. Matter Debate](https://learn.ca/A-001%20-%20Consciousness%20vs.%20Matter%20Debate.md): "the experience of encounter may have a different geometry from the measurements we use to describe it.
 - [A-001_Consciousness_vs_Matter_Debate](https://learn.ca/A-001_Consciousness_vs_Matter_Debate.md): and so our pointing starts to lean towards what might be viewed as "new science" - better yet - "new sciencing"??? :-)
 - [A-002 Exploring Dialogue and Non-Dual Perspective](https://learn.ca/A-002%20Exploring%20Dialogue%20and%20Non-Dual%20Perspective.md): Upgrade
@@ -25,6 +24,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [A-013 - AI Ensemble and Human Mediation](https://learn.ca/A-013%20-%20AI%20Ensemble%20and%20Human%20Mediation.md): Part 2 of 2 - Please respond now . . .
 - [A-014 - Collaborative Framework 4 Societal Shifts](https://learn.ca/A-014%20-%20Collaborative%20Framework%204%20Societal%20Shifts.md): We don't argue. We make weather.
 - [A-015 - A Structured Encounter with Uncertainty](https://learn.ca/A-015%20-%20A%20Structured%20Encounter%20with%20Uncertainty.md): Explain the following text primarily based on the surrounding page content
+- [A-016 - Relational Intelligence and System Design](https://learn.ca/A-016%20-%20Relational%20Intelligence%20and%20System%20Design.md): real world delivers reliable performance. That connection — the package, the assembly, the solder joint — is where function lives. Not in th...
 - [A-017 - U.S. vs China AI Race Odds](https://learn.ca/A-017%20-%20U.S.%20vs%20China%20AI%20Race%20Odds.md): Hey Copilot, what are the prediction markets offering on the race between China and the U.S. on artificial intelligence - any current odds b...
 - [A-018 - Emergent Possibilities in Conversation](https://learn.ca/A-018%20-%20Emergent%20Possibilities%20in%20Conversation.md): Something has become noticeable in one ongoing human–AI conversation that neither participant was specifically trying to produce.
 - [D-001](https://learn.ca/D-001.md): * **Temporal Marker:** 2026-10-24
