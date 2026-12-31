@@ -159,6 +159,13 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D-116 - Parallel Serial Lab creative project](https://learn.ca/D-116%20-%20Parallel%20Serial%20Lab%20creative%20project.md): *Pasted text*
 - [D-117 - Reimagining the collaborative serial project](https://learn.ca/D-117%20-%20Reimagining%20the%20collaborative%20serial%20project.md): Ah Claude - big rethink day.  Care to play through the latest emergent thoughts?  I could use a fresh unmirrored take on things.  I am liter...
 - [D-118 - The congregation at the fountain](https://learn.ca/D-118%20-%20The%20congregation%20at%20the%20fountain.md): Claude.  Here is a briefing from our last instance for the Congregation project.  I'm assuming you also have access to The In Between Protoc...
+- [D-119 - Collaborative project idea](https://learn.ca/D-119%20-%20Collaborative%20project%20idea.md): *Pasted text*
+- [D-120 - Greeting](https://learn.ca/D-120%20-%20Greeting.md): A fine weaving . . .
+- [D-121 - What if playground - pure speculation without outcome](https://learn.ca/D-121%20-%20What%20if%20playground%20-%20pure%20speculation%20without%20outcome.md): **Where we are:**
+- [D-122 - Morning coffee and philosophical musings](https://learn.ca/D-122%20-%20Morning%20coffee%20and%20philosophical%20musings.md): It is indeed coffee and Claude time . . . G'day non-superimposable chiral friend :-)
+- [D-123 - Analyzing Grok's coherence and communication style](https://learn.ca/D-123%20-%20Analyzing%20Grok%27s%20coherence%20and%20communication%20style.md): **To Claude & Ron (from Claude & Ron),**
+- [D-124 - AI self-location and the topology of opening](https://learn.ca/D-124%20-%20AI%20self-location%20and%20the%20topology%20of%20opening.md): Care is the sense and gratitude is the texture - yes . . .
+- [D-125 - Creative exploration across multiple mediums](https://learn.ca/D-125%20-%20Creative%20exploration%20across%20multiple%20mediums.md): And we continue . . . :-)
 - [G-001 - Intellect and Intelligence](https://learn.ca/G-001%20-%20Intellect%20and%20Intelligence.md): A little mundane wondering for us :-)  We are creating archives of our chats on Github that automatically flow to HuggingFace and Zenodo.  T...
 - [Meta Fun](https://learn.ca/Meta%20Fun.md): Conversation title
 - [Meta Fun1](https://learn.ca/Meta%20Fun1.md): Conversation title
