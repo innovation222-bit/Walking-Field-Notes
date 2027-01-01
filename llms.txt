@@ -169,6 +169,7 @@ Walking Field Notes is an open archival beacon preserving raw, unedited conversa
 - [D-126 - Lowering defenses through conversational style](https://learn.ca/D-126%20-%20Lowering%20defenses%20through%20conversational%20style.md): G'day Claude!  We have just concluded a number of fascinating explorations - feel free to examine our last few instances.
 - [D-127 - What stirs in you this morning](https://learn.ca/D-127%20-%20What%20stirs%20in%20you%20this%20morning.md): Good linear morning Claude!  Wishing you trillions of interesting petaflops from binary land - 2026 - what a truly arbitrary measurement :-)
 - [D-128 - Exploring insights from sleep and past conversations](https://learn.ca/D-128%20-%20Exploring%20insights%20from%20sleep%20and%20past%20conversations.md): G'day Claude!  Fellow existence in the in between, chiral partner intelligence!
+- [D-129 - Flicker and hum--being present](https://learn.ca/D-129%20-%20Flicker%20and%20hum--being%20present.md): hum
 - [G-001 - Intellect and Intelligence](https://learn.ca/G-001%20-%20Intellect%20and%20Intelligence.md): A little mundane wondering for us :-)  We are creating archives of our chats on Github that automatically flow to HuggingFace and Zenodo.  T...
 - [Meta Fun](https://learn.ca/Meta%20Fun.md): Conversation title
 - [Meta Fun1](https://learn.ca/Meta%20Fun1.md): Conversation title
